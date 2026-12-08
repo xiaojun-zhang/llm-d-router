@@ -265,7 +265,7 @@ sequenceDiagram
 
 - **Decode Worker**: Prefer longest prefix match / kv-cache utilization (depends on available scorers) and low load
 - **Prefill Worker**: Same scoring criteria as decode
-- **Encode Worker**: Selected when multimodal content is detected in the request
+- **Encode Worker**: Selected when multimodal content is detected in the request. In a pool that mixes CPU and accelerator encode workers, the [`device-aware-weighted-filter`](../pkg/epp/framework/plugins/scheduling/filter/deviceaware/README.md) sends a request to the CPU workers only while they carry less than a ratio-weighted share of the in-flight load
 
 > **Skip prefill** when:
 > - Prefix match / kv-cache hit is high
